@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation — Secret &amp; PII Guard for Jira</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #172b4d; }
+    h1, h2 { color: #0b3d91; }
+    code { background: #f4f5f7; padding: 2px 5px; border-radius: 4px; }
+    a { color: #0052cc; }
+    .nav { margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="./">Privacy Policy</a></div>
+  <h1>Secret &amp; PII Guard for Jira — Documentation</h1>
+  <p>Secret &amp; PII Guard for Jira is a 100% Pure Forge (Runs on Atlassian, Zero Egress) app that detects exposed secrets and personally identifiable information (PII) in Jira issues and comments, and lets you redact them in one click.</p>
+
+  <h2>Installation</h2>
+  <ol>
+    <li>Install the app from its Atlassian Marketplace listing.</li>
+    <li>Open any Jira issue and select <strong>Secret &amp; PII Guard</strong> from the Apps panel on the right side of the issue view.</li>
+    <li>Jira administrators can open the app's admin page (Jira Administration → Apps → Secret &amp; PII Guard) to view the security dashboard.</li>
+  </ol>
+
+  <h2>What it scans</h2>
+  <ul>
+    <li>When an issue is created or updated, the issue summary and description are scanned automatically in real time.</li>
+    <li>New comments are scanned automatically as well.</li>
+    <li>Detected patterns include AWS access keys, GitHub personal access tokens, Stripe live keys, OpenAI and Anthropic API keys, Slack tokens, private PEM keys, database connection URIs, JWTs, Luhn-verified payment card numbers, SSNs and IBANs.</li>
+    <li>Only masked previews are stored as alerts — raw secret values are never persisted to storage or written to logs.</li>
+  </ul>
+
+  <h2>Issue panel</h2>
+  <ul>
+    <li><strong>Alerts</strong>: lists each finding with its rule, severity and a masked preview.</li>
+    <li><strong>1-Click Redact</strong>: replaces exposed values in the issue summary and description with format-preserving <code>[REDACTED:&lt;rule&gt;]</code> markers.</li>
+    <li><strong>Rescan</strong>: re-runs detection for the current issue on demand.</li>
+  </ul>
+
+  <h2>Admin security dashboard</h2>
+  <ul>
+    <li><strong>Scan recent issues</strong>: batch-scans the most recently updated issues and aggregates active alerts across the site.</li>
+    <li><strong>Detection rules</strong>: view and toggle individual detection rules on or off.</li>
+  </ul>
+
+  <h2>Data handling</h2>
+  <p>The app runs entirely on Atlassian Forge infrastructure (Runs on Atlassian). It makes no outbound network calls to external servers or third-party APIs. See the <a href="./">Privacy Policy</a> for details.</p>
+
+  <h2>Support</h2>
+  <p>Email <a href="mailto:support@secretpiiguard.com">support@secretpiiguard.com</a> for help or to report an issue.</p>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy &amp; Security Architecture — Secret &amp; PII Guard for Jira</title>
+<meta name="description" content="Zero-Egress privacy policy and security architecture for Secret & PII Guard for Jira, a 100% Pure Forge Atlassian Marketplace app." />
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #172b4d;
+    --muted: #44546f;
+    --line: #dfe5ec;
+    --brand: #0052cc;
+    --brand-dark: #0747a6;
+    --ok: #216e4e;
+    --ok-bg: #dcfff1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  header {
+    background: linear-gradient(135deg, #0747a6 0%, #0052cc 55%, #0c66e4 100%);
+    color: #fff;
+    padding: 56px 24px 48px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: #dbe8ff; font-size: 16px; }
+  main { padding: 32px 24px 64px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ok-bg); color: var(--ok);
+    font-weight: 700; font-size: 13px;
+    border-radius: 999px; padding: 6px 12px; margin-bottom: 18px;
+  }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(9, 30, 66, .06);
+  }
+  h2 { font-size: 19px; margin: 0 0 12px; color: var(--brand-dark); }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  p { margin: 0 0 10px; }
+  ul { margin: 8px 0 12px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    background: #f1f2f4; border-radius: 4px;
+    padding: 1px 5px; font-size: 0.92em;
+  }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { width: 34%; color: var(--muted); font-weight: 600; }
+  tr:last-child td, tr:last-child th { border-bottom: 0; }
+  .callout {
+    background: #e9f2ff; border-left: 4px solid var(--brand);
+    padding: 12px 16px; border-radius: 6px; margin: 14px 0 4px;
+  }
+  footer { color: var(--muted); font-size: 13px; text-align: center; padding: 0 24px 40px; }
+  a { color: var(--brand); }
+  @media (max-width: 600px) {
+    header { padding: 40px 20px 32px; }
+    h1 { font-size: 26px; }
+    .card { padding: 20px; }
+    th { width: 42%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Atlassian Marketplace · Pure Forge App</div>
+    <h1>Privacy Policy &amp; Security Architecture</h1>
+    <p>Secret &amp; PII Guard for Jira — Zero-Egress DLP, Secret Scanner &amp; 1-Click Redactor</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="badge">100% Runs on Atlassian · Zero External Egress</div>
+  <p class="meta"><strong>Effective Date:</strong> December 15, 2026</p>
+
+  <section class="card">
+    <h2>1. Zero-Egress Architecture (Runs on Atlassian)</h2>
+    <p><strong>Secret &amp; PII Guard for Jira</strong> is built exclusively on <strong>Atlassian Forge</strong> with <strong>zero external egress permissions</strong>:</p>
+    <ul>
+      <li>No external servers, databases, analytics trackers, or third-party AI APIs are contacted.</li>
+      <li>All scanning, redaction, and configuration logic executes strictly inside Atlassian's managed Forge runtime within your Atlassian tenant boundary.</li>
+      <li>Inherits Atlassian Cloud encryption at rest, encryption in transit (TLS 1.2+), and Data Residency guarantees.</li>
+    </ul>
+    <div class="callout">The app declares no external network permissions in its Forge manifest. Your Jira data never leaves Atlassian Cloud.</div>
+  </section>
+
+  <section class="card">
+    <h2>2. Data Processed &amp; Never Stored</h2>
+    <ul>
+      <li><strong>Read-Only Scanning</strong>: The app inspects Jira issue summaries, descriptions, and comments using least-privilege scopes (<code>read:jira-work</code>).</li>
+      <li><strong>Write Scope Only on Explicit Redaction</strong>: <code>write:jira-work</code> is invoked strictly when an authorized user clicks <strong>1-Click Redact</strong> to replace detected secrets with <code>[REDACTED:&lt;ruleId&gt;]</code>.</li>
+      <li><strong>No Raw Secrets Stored</strong>: Forge App Storage (<code>storage:app</code>) stores <strong>only masked previews</strong> (e.g., <code>AKIA****MPLE</code>), rule IDs, severity levels, issue keys, and timestamps. Raw credentials and PII values are <strong>never</strong> written to storage or logs.</li>
+    </ul>
+    <table>
+      <tr><th>Data category</th><td>Purpose</td></tr>
+      <tr><th>Issue summary, description &amp; comment text</th><td>Read in-memory at scan time to detect secrets/PII; never persisted in raw form.</td></tr>
+      <tr><th>Masked finding previews, rule IDs, severity, issue key, timestamps</th><td>Stored in Forge App Storage to render the issue panel and admin dashboard.</td></tr>
+      <tr><th>Detection rule preferences</th><td>Stored in Forge App Storage to honor administrator configuration.</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>3. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li>All scan metadata resides inside your Atlassian Forge Storage instance.</li>
+      <li>Uninstalling the app permanently removes access to tenant data per Atlassian Forge lifecycle policies.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>4. Compliance &amp; Enterprise Security Questionnaires</h2>
+    <ul>
+      <li><strong>Subprocessors</strong>: None (Atlassian Forge Cloud only).</li>
+      <li><strong>Personal Data (PII) Export</strong>: None (zero data leaves Atlassian Cloud).</li>
+      <li><strong>GDPR / CCPA / SOC 2 Alignment</strong>: Designed for minimal data footprint and zero third-party data transfer.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>5. Contact &amp; Security Reporting</h2>
+    <p>For support, privacy inquiries, or security disclosures, contact the Marketplace Partner support email listed on the Atlassian Marketplace app page for <strong>Secret &amp; PII Guard for Jira</strong>.</p>
+  </section>
+</main>
+
+<footer>
+  © 2026 Secret &amp; PII Guard for Jira. Built on Atlassian Forge — Runs on Atlassian (Zero Egress).
+</footer>
+</body>
+</html>
